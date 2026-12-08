@@ -1,0 +1,19 @@
+{
+  "name": "dev-squad",
+  "owner": {
+    "name": "rafawzc"
+  },
+  "metadata": {
+    "description": "dev-squad: a Claude Code subagent team with curated skills"
+  },
+  "plugins": [
+    {
+      "name": "dev-squad",
+      "source": "./",
+      "description": "Subagent dev team (planner, architect, implementer, tester, debugger, code-reviewer, security-reviewer, doc-writer) plus the /dev-squad:equipe orchestration skill.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "workflow"
+    }
+  ]
+}
