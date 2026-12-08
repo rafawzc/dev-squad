@@ -1,6 +1,6 @@
 {
-  "name": "dev-squad",
-  "version": "0.1.0",
+  "name": "ds",
+  "version": "0.2.0",
   "description": "A full dev team of Claude Code subagents (planner, architect, implementer, tester, debugger, code & security reviewers, doc writer) powered by curated, condensed skills adapted from ECC.",
   "author": {
     "name": "rafawzc"

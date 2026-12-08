@@ -8,10 +8,10 @@
   },
   "plugins": [
     {
-      "name": "dev-squad",
+      "name": "ds",
       "source": "./",
-      "description": "Subagent dev team (planner, architect, implementer, tester, debugger, code-reviewer, security-reviewer, doc-writer) plus the /dev-squad:equipe orchestration skill.",
-      "version": "0.1.0",
+      "description": "Subagent dev team (planner, architect, implementer, tester, debugger, code-reviewer, security-reviewer, doc-writer) plus the /ds:equipe orchestration skill.",
+      "version": "0.2.0",
       "license": "MIT",
       "category": "workflow"
     }

@@ -1,6 +1,6 @@
 # dev-squad
 
-Uma equipe de desenvolvimento inteira dentro do Claude Code: 8 subagentes especializados, cada um com as skills certas pré-carregadas, coordenados por uma única skill (`/dev-squad:equipe`).
+Uma equipe de desenvolvimento inteira dentro do Claude Code: 8 subagentes especializados, cada um com as skills certas pré-carregadas, coordenados por uma única skill (`/ds:equipe`).
 
 Funciona em qualquer linguagem. Tem skills extras para **Go** e **Vue 3**, carregadas só quando o projeto usa essas stacks.
 
@@ -22,7 +22,7 @@ Quando detectam `go.mod`, os agentes carregam `golang-patterns` e `golang-testin
 ## Como funciona
 
 ```
-/dev-squad:equipe <tarefa>
+/ds:equipe <tarefa>
    │
    ├─ 1. planner            → plano (você aprova se for médio/grande)
    ├─ 2. architect          → só para mudanças grandes ou arriscadas
@@ -41,21 +41,43 @@ No Claude Code:
 
 ```
 /plugin marketplace add rafawzc/dev-squad
-/plugin install dev-squad@dev-squad
+/plugin install ds@dev-squad
 ```
 
 Ou pelo terminal:
 
 ```powershell
 claude plugin marketplace add rafawzc/dev-squad
-claude plugin install dev-squad@dev-squad
+claude plugin install ds@dev-squad
 ```
 
 ## Uso
 
 ```
-/dev-squad:equipe adicionar paginação no endpoint GET /orders
-/dev-squad:equipe corrigir o bug do carrinho que zera ao trocar de página
+/ds:equipe adicionar paginação no endpoint GET /orders
+/ds:equipe corrigir o bug do carrinho que zera ao trocar de página
+```
+
+### Chamando um agente sozinho
+
+Pedindo em linguagem natural (o Claude escolhe pelo nome/descrição):
+
+```
+chama o tester pra cobrir o pacote de pedidos
+manda o security-reviewer olhar meu diff
+```
+
+Ou forçando com `@` (digite `@` e escolha na lista):
+
+```
+@agent-ds:tester cobre com testes o handler de pagamento
+@agent-ds:debugger o go test ./internal/orders está falhando
+```
+
+Ou a sessão inteira como um agente:
+
+```powershell
+claude --agent ds:tester
 ```
 
 ## Skills incluídas

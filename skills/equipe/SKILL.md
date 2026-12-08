@@ -25,6 +25,8 @@ If the task is empty or too vague to plan, ask one clarifying question before st
 | `security-reviewer` | vulnerability review | no |
 | `doc-writer` | README, docs, changelog | docs only |
 
+These agents ship in the `ds` plugin, so their subagent types are namespaced: `ds:planner`, `ds:architect`, `ds:implementer`, `ds:tester`, `ds:debugger`, `ds:code-reviewer`, `ds:security-reviewer`, `ds:doc-writer`. Use those names with the Agent tool.
+
 Subagents don't see this conversation. Every brief must include: the goal, the step and its acceptance criteria, the relevant files, the detected stack, and what to return.
 
 ## Pipeline
