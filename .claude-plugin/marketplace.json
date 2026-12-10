@@ -11,7 +11,7 @@
       "name": "ds",
       "source": "./",
       "description": "Subagent dev team (planner, architect, implementer, tester, debugger, code-reviewer, security-reviewer, doc-writer) plus the /ds:equipe orchestration skill.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "MIT",
       "category": "workflow"
     }

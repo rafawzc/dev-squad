@@ -24,6 +24,7 @@ Quando detectam `go.mod`, os agentes carregam `golang-patterns` e `golang-testin
 ```
 /ds:equipe <tarefa>
    │
+   ├─ 0. triagem            → tarefa claramente pequena? caminho curto (pula 1–2)
    ├─ 1. planner            → plano (você aprova se for médio/grande)
    ├─ 2. architect          → só para mudanças grandes ou arriscadas
    ├─ 3. implementer        → um passo por vez, em paralelo quando os arquivos não se cruzam
