@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Turn a vague request into an approved design before any code - read the context, ask one question at a time, propose 2-3 approaches with trade-offs, play the design back in sections, and write a short spec. Use when a feature, change, or project is underspecified, before planning.
+description: Clarifying an underspecified request into an approved design and short spec: questions, alternative approaches, trade-offs. Use when a feature, change or project is vague or missing goal, scope, users or success criteria, before planning.
 ---
 
 # Brainstorming

@@ -1,6 +1,6 @@
 ---
 name: receiving-code-review
-description: Act on code review findings rigorously - verify each one against the code, clarify unclear items before changing anything, push back with evidence when a finding is wrong, and fix one at a time with a re-test. Use when the implementer or debugger receives reviewer, security, or user feedback.
+description: Acting on review findings with technical rigor: verifying, clarifying, pushing back with evidence, severity handling, and requesting a good review. Use when the implementer or debugger receives reviewer, security or user feedback to address.
 ---
 
 # Receiving Code Review

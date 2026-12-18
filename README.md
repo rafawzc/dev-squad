@@ -62,6 +62,31 @@ claude plugin install ds@dev-squad
 /ds:equipe corrigir o bug do carrinho que zera ao trocar de página
 ```
 
+### Modo solo (economia de tokens)
+
+```
+/ds:solo adicionar filtro por status na listagem de pedidos
+```
+
+O Claude faz tudo na própria conversa: planeja, implementa com TDD, depura e verifica, mantendo o diário em `.ds/progress.md`. Só no final ele chama subagentes, para **uma revisão independente** (code-reviewer, mais o security-reviewer quando houver superfície de risco). A qualidade é a mesma do `/ds:equipe`, com muito menos agentes iniciados.
+
+| Use `/ds:solo` | Use `/ds:equipe` |
+| --- | --- |
+| tarefa pequena ou média, numa área do código | tarefa grande, vários módulos ou arquitetura nova |
+| plano claro | o design é a parte difícil |
+| quer economizar o limite | quer revisão a cada passo |
+
+Os dois modos usam o mesmo diário, então um pode continuar o trabalho do outro.
+
+### Criando e melhorando skills
+
+```
+cria uma skill com as convenções de API do meu time
+a skill vue-patterns não está sendo usada, melhora a descrição dela
+```
+
+A skill `writing-skills` ensina a escrever a descrição para a skill ser acionada na hora certa, a manter o `SKILL.md` enxuto, a testar a skill antes de publicar e a publicar uma versão nova do plugin.
+
 ### Chamando um agente sozinho
 
 Pedindo em linguagem natural (o Claude escolhe pelo nome/descrição):
@@ -96,7 +121,8 @@ claude --agent ds:tester
 | Git | `git-workflow` (worktrees e finalização de branch) |
 | Por stack | `golang-patterns`, `golang-testing`, `vue-patterns` |
 | Onboarding | `codebase-onboarding` |
-| Orquestração | `equipe` |
+| Orquestração | `equipe` (time completo), `solo` (modo econômico) |
+| Meta | `writing-skills` (criar e melhorar skills) |
 
 Cada `SKILL.md` é enxuto, porque é pré-carregado nos agentes. O conteúdo aprofundado fica em `references/`, que os agentes só leem quando precisam.
 

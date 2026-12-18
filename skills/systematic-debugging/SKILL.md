@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Four-phase root-cause debugging - investigate, compare against working code, test one hypothesis at a time, then fix with a failing test. Use for any bug, failing or flaky test, build failure, crash, or unexpected behavior, before proposing a fix.
+description: Root-cause debugging discipline, including flaky tests, tracing bad values to their source and defense in depth. Use for any bug, failing or flaky test, build failure, crash or unexpected behavior - before proposing any fix.
 ---
 
 # Systematic Debugging

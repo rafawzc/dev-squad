@@ -1,6 +1,6 @@
 ---
 name: tdd-workflow
-description: Red-green-refactor workflow - write a failing test, watch it fail for the right reason, make the smallest change to pass, then refactor. Use when building a feature, fixing a bug, changing behavior, refactoring, or implementing tasks from a plan - before writing production code.
+description: Test-driven development discipline: red-green-refactor, test quality, mocking rules, bug-fix reproducers and coverage. Use when building a feature, fixing a bug, changing behavior, refactoring, or implementing tasks from a plan - before writing production code.
 ---
 
 # Test-Driven Development Workflow

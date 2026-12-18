@@ -56,7 +56,7 @@ Take a quick look yourself (a few Glob/Grep/Read calls, not a deep exploration) 
 - **Fast path** — only when the task is clearly small: one well-defined change, about 3 files or fewer, no design decision, no schema/API contract change, no new dependency. Write a 3–5 line plan yourself (goal, files, acceptance criteria) into the ledger and go straight to **3. Implement**. Skip stages 1–2.
 - **Full path** — everything else, **and any case where you're unsure**. Start at **1. Plan**.
 
-Tell the user which path you chose and why, in one line. If the user asks for the full squad, use the full path.
+Tell the user which path you chose and why, in one line. If the user asks for the full squad, use the full path. If the user says tokens are tight and the task is small or medium, mention that `/ds:solo` does the same work with only a final review as subagents.
 
 **Branch guard:** if the repo is on its default branch (`main`/`master`) with no instruction from the user about branches, propose a feature branch name and ask before the first implementation step (fold the question into the plan gate on the full path). Never discard, reset or force anything without the user's explicit yes.
 
