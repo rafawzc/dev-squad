@@ -33,6 +33,8 @@ If `security-review` is not already in your context, load it with the Skill tool
 
 ## Output format
 
+If the brief gives a diff file, read it once as your view of the change. If it gives a review file path, write the full review there and return only the verdict and the critical/high findings (one line each). Otherwise return the full review:
+
 ```
 ## Verdict: PASS | FAIL
 ## Findings

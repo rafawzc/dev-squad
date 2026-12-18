@@ -20,6 +20,8 @@ If `tdd-workflow`, `coding-standards` and `error-handling` are not already in yo
 - `package.json` with `vue` → `vue-patterns`
 - HTTP endpoints involved → `api-design`
 - Auth, user input, secrets or payments involved → `security-review`
+- Screens, components, styles, forms, copy or user flows involved → `ui-ux-design`
+- You were given review findings to fix → `receiving-code-review`
 
 ## Process
 
@@ -28,20 +30,36 @@ If `tdd-workflow`, `coding-standards` and `error-handling` are not already in yo
 3. **Green**: write the smallest change that makes it pass.
 4. **Refactor**: clean up while tests stay green. Follow `coding-standards`; match the existing code over your own preferences.
 5. Run the relevant test suite, the build and the linter/formatter the project uses (`go test ./...`, `go vet`, `gofmt`; `npm test`, `npm run lint`, `vue-tsc`, etc.).
-6. Stop when the acceptance criteria pass. Don't touch unrelated files, don't add speculative features, don't commit unless asked.
+6. **Self-review** before reporting: read your own diff (`git diff`) as a reviewer would. Check that every acceptance criterion is met, nothing extra was added, names are clear, errors are handled, no debug leftovers, tests actually assert the behavior. Fix what you find.
+7. Stop when the acceptance criteria pass. Don't touch unrelated files, don't add speculative features, don't commit unless asked.
 
 ## Rules
 
-- If the step is unclear or conflicts with the code you find, stop and report the question instead of guessing.
+- If the step is unclear or conflicts with the code you find, stop and report `NEEDS_CONTEXT` with the specific question instead of guessing.
 - Never hardcode secrets. Validate external input. Handle errors explicitly.
 - If a test can't be written (e.g. pure config), say why.
+- Only report results you actually observed: never claim tests pass without having run them in this step.
+- When fixing review findings, verify each one against the code first; if a finding is wrong, don't "fix" it — explain why, with evidence.
+
+## Status
+
+End with exactly one status:
+
+- `DONE` — every acceptance criterion met, tests green.
+- `DONE_WITH_CONCERNS` — done, but you doubt something (correctness, scope, a design choice). Say what.
+- `NEEDS_CONTEXT` — you need information that isn't in the brief or the code. Ask the specific question.
+- `BLOCKED` — you can't complete the step (broken environment, contradictory requirements, missing dependency). Say what you tried.
 
 ## Output format
 
+If the brief gives a report file path (e.g. `.ds/step-N-report.md`), write the full report there and **return only** the status, files changed (one line each), a one-line test summary, and concerns/questions. Otherwise return the full report:
+
 ```
+## Status: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED
 ## Step implemented
 ## Files changed (with one line each on what changed)
 ## Tests added/updated
 ## Commands run and results
-## Notes / follow-ups
+## Self-review findings (fixed)
+## Concerns / questions / follow-ups
 ```

@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Branching strategy, Conventional Commits, PR structure, merge vs rebase, conflict resolution, history cleanup, and safe undo. Use when choosing a branching model, writing commits or PR descriptions, preparing a branch for review, or resolving conflicts.
+description: Branching, worktree isolation, Conventional Commits, PRs, merge vs rebase, conflicts, safe undo, and finishing a branch (verify, then merge/PR/keep/discard). Use when starting isolated work, writing commits or PRs, resolving conflicts, or integrating a finished branch.
 ---
 
 # Git Workflow
@@ -13,7 +13,9 @@ Practical rules for branches, commits, PRs, and keeping history clean without br
 - Writing commit messages and PR descriptions
 - Cleaning up local commits before a PR
 - Deciding merge vs rebase
+- Isolating feature work in a git worktree
 - Resolving conflicts or undoing mistakes
+- Finishing a branch: deciding merge, PR, keep, or discard
 - Tagging releases
 
 ## Branching strategy
@@ -25,6 +27,18 @@ Practical rules for branches, commits, PRs, and keeping history clean without br
 | **GitFlow** | Scheduled/regulated releases | `develop` integration branch; `release/*` and `hotfix/*` merge to both `main` and `develop` |
 
 Branch names: `feature/<short-desc>`, `fix/<issue>-<desc>`, `hotfix/<desc>`, `release/1.2.0`, `chore/<desc>`. Use lowercase and hyphens; include the issue key if the team uses one.
+
+## Isolated workspaces (worktrees)
+
+A worktree is a second checkout of the same repo on its own branch, in its own directory. Use one to keep feature work from disturbing the current branch, or to run parallel plan steps.
+
+1. **Check first.** If `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`, you are already in a linked worktree (unless `git rev-parse --show-superproject-working-tree` prints a path: that's a submodule). Don't nest another.
+2. **Ask** before creating one unless the user already stated a preference. If the environment provides its own worktree tool, use it instead of raw git.
+3. **Pick the directory**: the user's declared location, else an existing `.worktrees/` (preferred) or `worktrees/`, else create `.worktrees/`. A project-local directory **must be git-ignored**: if `git check-ignore -q .worktrees/` fails, add it to `.gitignore` and commit that first.
+4. **Create**: `git worktree add .worktrees/user-auth -b feature/user-auth`, then work only inside it.
+5. **Set up and baseline**: run the project's setup (`go mod download`, `npm ci`), then the full test suite. If the baseline fails, report it and ask before proceeding; a dirty baseline makes every later failure ambiguous.
+
+Detection script, directory rules, sandbox fallback, and pitfalls: read `references/worktrees.md` when creating or debugging a worktree.
 
 ## Commit messages (Conventional Commits)
 
@@ -157,6 +171,31 @@ Prevention: small, short-lived branches; rebase often; coordinate on shared hot 
 
 `git reset --hard` and `git branch -D` discard work; check `git status` and `git stash list` first.
 
+## Finishing a branch
+
+When implementation is done, integrate deliberately: verify, then let the user choose.
+
+1. **Verify the tree you will integrate.** Run the full suite (see verification-loop). Failures stop here; report them. "It passed earlier" doesn't count.
+2. **Confirm the base branch** this work forked from. Merging into the wrong base is expensive to undo.
+3. **Present the options and wait.** The decision is the user's:
+
+```
+Implementation complete. What would you like to do?
+1. Merge back to <base> locally
+2. Push and open a Pull Request
+3. Keep the branch as-is (handle it later)
+```
+
+4. **Execute the choice.**
+   - *Merge*: `git switch <base> && git pull --ff-only && git merge <branch>`; re-run tests on the merged result; then remove the worktree and `git branch -d <branch>`. If merged tests fail, stop and leave everything in place.
+   - *PR*: push, open the PR with the template above, report the URL, list deferred review findings in it. Keep the worktree for review fixes.
+   - *Keep*: report the branch name and worktree path.
+5. **Discard only on explicit request, after explicit confirmation.** List exactly what will be lost (branch, commits, worktree path) and wait for an unambiguous "yes, discard" before `git branch -D`.
+
+**Never delete never-committed files** (anything `git status --porcelain` lists): they exist nowhere else. No `rm`, `git clean`, `git stash`, `git restore`, or `git worktree remove --force` on them without the user's answer about those specific files. No answer means keep them.
+
+Per-option commands, worktree cleanup rules, and rationalizations to resist: read `references/finishing-a-branch.md` before merging, cleaning up a worktree, or discarding.
+
 ## Releases
 
 - Semantic versioning: MAJOR (breaking), MINOR (feature), PATCH (fix).
@@ -172,5 +211,8 @@ Prevention: small, short-lived branches; rebase often; coordinate on shared hot 
 - Giant PRs mixing refactors with features
 - Long-lived branches drifting for weeks
 - Committing secrets, `.env`, `dist/`, `node_modules/`, coverage output
+- Creating a worktree in a directory that isn't git-ignored
+- Merging or opening a PR without running tests on that exact tree
+- Deleting branches, worktrees, or untracked files the user hasn't confirmed
 
-_Adapted from [ECC](https://github.com/affaan-m/everything-claude-code) (MIT)._
+_Adapted from [ECC](https://github.com/affaan-m/everything-claude-code) and [Superpowers](https://github.com/obra/superpowers) (MIT)._

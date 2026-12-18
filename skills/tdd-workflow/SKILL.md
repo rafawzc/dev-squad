@@ -1,24 +1,35 @@
 ---
 name: tdd-workflow
-description: Red-green-refactor workflow - write a failing test, confirm it fails for the right reason, make the smallest change to pass, then refactor. Use when building a feature, fixing a bug, refactoring, or implementing tasks from a plan.
+description: Red-green-refactor workflow - write a failing test, watch it fail for the right reason, make the smallest change to pass, then refactor. Use when building a feature, fixing a bug, changing behavior, refactoring, or implementing tasks from a plan - before writing production code.
 ---
 
 # Test-Driven Development Workflow
 
-Every production change is preceded by a test that fails for the intended reason, and followed by proof that it now passes.
+Every production change is preceded by a test that fails for the intended reason, and followed by proof that it now passes. If you never watched the test fail, you do not know that it tests the right thing.
+
+## The rule
+
+```
+NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+```
+
+Production code written before its test is not adapted, kept "as reference", or patched with tests afterward: set it aside and re-derive it from a failing test. Tests written after code pass immediately, which proves nothing.
 
 ## When to use
 
 - Writing a new feature, endpoint, or component
 - Fixing a bug (write the reproducer first)
-- Refactoring code that lacks coverage
+- Any behavior change, however small
+- Refactoring code that lacks coverage (add characterization tests first)
 - Implementing tasks from a plan produced by the planner agent or the blueprint skill
+
+Exceptions only with the user's agreement: throwaway prototypes (discarded before real work starts), generated code, pure configuration.
 
 ## Core rules
 
 1. **Tests before code.** No production edit until a valid RED is observed.
-2. **Smallest change to GREEN.** Do not build beyond what the failing test demands.
-3. **Refactor only on GREEN.** Rerun tests after every refactor step.
+2. **Smallest change to GREEN.** Do not build beyond what the failing test demands (no extra options, hooks, or "while I'm here" changes).
+3. **Refactor only on GREEN.** Rerun tests after every refactor step. Refactoring never adds behavior.
 4. **Coverage target: 80%+** across unit, integration, and E2E; edge cases and error paths included.
 5. **Never invent results.** Only report PASS for tests you actually ran.
 
@@ -51,11 +62,11 @@ Resolve the package manager (`<pm>`) from `package.json` `packageManager` or the
 
 ### Step 1: Define behavior
 
-Write or extract user journeys: `As a [role], I want [action], so that [benefit]`. Turn each into concrete guarantees.
+Write or extract user journeys: `As a [role], I want [action], so that [benefit]`. Turn each into concrete guarantees. For each guarantee, name the production change that would break it; if you cannot, the guarantee is not yet observable.
 
 ### Step 2: Write test cases
 
-Cover happy path, edge cases (empty, nil, boundaries, large input), and error/fallback paths.
+One behavior per test. Cover happy path, edge cases (empty, nil, boundaries, large input), and error/fallback paths. Expected values are literals or hand-checked fixtures, never computed by the code under test. Use real code; mock only what is slow or external.
 
 ```go
 func TestSearch(t *testing.T) {
@@ -96,24 +107,30 @@ describe('searchMarkets', () => {
 })
 ```
 
-### Step 3: RED gate (mandatory)
+### Step 3: RED gate (mandatory, never skipped)
 
 Run the relevant test target. Valid RED means either:
 
-- **Runtime RED:** the test compiles, actually executes, and fails; or
+- **Runtime RED:** the test compiles, actually executes, and fails on its assertion; or
 - **Compile-time RED:** the test references the missing/buggy code and the compile error is the intended signal.
 
-The failure must come from the missing or broken behavior, not from typos, broken setup, missing dependencies, or unrelated regressions. A test that was written but never run does not count.
+The failure must come from the missing or broken behavior, not from typos, broken setup, missing dependencies, or unrelated regressions. Read the failure message and confirm it is the one you expected. A test that was written but never run does not count.
+
+- **Test passes immediately?** It is testing existing behavior or asserting nothing. Fix the test.
+- **Test errors instead of failing?** Fix the error and rerun until it fails for the right reason.
 
 Optional checkpoint commit: `test: add reproducer for <feature/bug>`.
 
 ### Step 4: Implement minimally
 
-Write only enough production code to satisfy the failing test.
+Write only enough production code to satisfy the failing test. Hard-coding is acceptable if the next test will force generalization.
 
 ### Step 5: GREEN gate
 
-Rerun the same target; the previously failing test must pass and nothing else may break.
+Rerun the same target; the previously failing test must pass. Then run the **project's full test command**, not just your file: a green run of one test is not a green suite. Output should be clean (no new warnings or errors).
+
+- **New test still fails?** Fix the code, not the test.
+- **Another test fails?** Fix it now. Any failure you saw, including one you did not cause, goes in your report by name.
 
 Optional checkpoint commit: `fix: <feature/bug>` or `feat: ...`.
 
@@ -125,7 +142,7 @@ Optional checkpoint commit: `refactor: clean up <area>`.
 
 ### Step 7: Verify coverage
 
-Run the coverage command; confirm 80%+ on changed code and inspect uncovered branches. Hand off to verification-loop before opening a PR.
+Run the coverage command; confirm 80%+ on changed code and inspect uncovered branches. Do a quick mutation check: for each realistic mutation (wrong constant, wrong branch, missing side effect, empty return, missing validation), at least one test should fail. Hand off to verification-loop before opening a PR.
 
 ### Step 8: Evidence summary
 
@@ -136,6 +153,10 @@ For non-trivial work, record (in the PR body or a short doc) a table like:
 | 1 | Empty query returns empty list | `search_test.go:TestSearch/empty` | unit | PASS | `go test ./search/...` |
 
 Include coverage result and any known gaps. If checkpoint commits will be squashed, copy the RED/GREEN summary into the PR or squash message.
+
+## Bug fixes
+
+Never fix a bug without a test. Reproduce it as a failing test (RED shows the bug), fix, watch it pass. To prove the regression test guards the fix: revert the fix, confirm the test fails, restore. When the cause is not obvious, use systematic-debugging (or the debugger agent) before writing the fix.
 
 ## Test types
 
@@ -169,23 +190,55 @@ it('emits search on submit', async () => {
 ## Mocking
 
 - Mock at boundaries (DB, network, clock, LLM/API clients), not internal functions.
+- Learn a method's side effects before mocking it; keep the parts the test depends on real.
+- Never assert on the mock itself; assert the real component's behavior.
+- Mock responses mirror the complete real structure, not only the fields you read.
+- Cleanup used only by tests lives in test utilities, not on production types.
 - Go: depend on small interfaces and pass fakes; avoid global state.
 - TS: `vi.mock('@/lib/api', () => ({ fetchMarkets: vi.fn().mockResolvedValue([]) }))`.
+
+Read [references/writing-good-tests.md](references/writing-good-tests.md) when writing or changing tests, adding mocks or test helpers, or reviewing test quality.
 
 ## Common mistakes
 
 | Wrong | Right |
 |-------|-------|
 | Asserting internal state | Asserting observable behavior / rendered output |
+| Expected value computed by the code under test | Literal or hand-checked fixture |
+| Asserting a mock was rendered/called as the only check | Asserting the real outcome |
 | Brittle CSS selectors (`.css-xyz`) | Roles, text, or `data-testid` |
 | Tests depending on each other's data | Each test arranges its own fixtures |
 | `sleep`/fixed timeouts | Wait on conditions |
 | Only happy paths | Error paths and boundaries too |
 | Skipped/disabled tests left behind | Fix or delete, with a reason |
 
+## Rationalizations to reject
+
+| Excuse | Reality |
+|--------|---------|
+| "Too simple to test" | Simple code breaks. The test takes a minute. |
+| "I'll test after" | Tests written after pass immediately and are biased by the code: they check what you remembered, not what you would have discovered. |
+| "Already tested manually" | Not recorded, not repeatable, misses edge cases under pressure. |
+| "Deleting hours of work is wasteful" | Sunk cost. Untrusted code is the waste; re-deriving from tests is fast. |
+| "I need to explore first" | Fine. Throw the spike away, then start with a test. |
+| "Hard to test" | Hard to test means hard to use. Simplify the design. |
+| "TDD slows me down" | Debugging regressions later is slower. |
+| "Existing code has no tests" | Add characterization tests for the part you touch. |
+
+**Red flags - stop and restart from a test:** production code before its test; a new test passing on its first run; a failure you cannot explain; tests planned for "later"; "just this once" or "this case is different".
+
+## When stuck
+
+| Problem | Move |
+|---------|------|
+| Don't know how to test it | Write the call you wish existed, then the assertion first |
+| Test too complicated | The interface is too complicated; simplify it |
+| Must mock everything | Code is too coupled; inject dependencies |
+| Setup is huge | Extract fixtures/helpers; if still huge, simplify the design |
+
 ## Best practices
 
-- Arrange-Act-Assert structure; one behavior per test.
+- Arrange-Act-Assert structure; one behavior per test ("and" in the name means split it).
 - Descriptive names: `returns empty list when no markets match`.
 - Clean up resources (`t.Cleanup`, `afterEach`).
 - Run watch mode while developing; run the full suite plus coverage in CI.
@@ -193,9 +246,12 @@ it('emits search on submit', async () => {
 
 ## Done when
 
-- All tests pass, none skipped
-- 80%+ coverage on changed code
+- Every new function or behavior has a test that was watched failing for the expected reason
+- All tests pass in the full suite, none skipped, output clean
+- 80%+ coverage on changed code; edge cases and errors covered
 - Critical flows have E2E coverage
 - Evidence of RED and GREEN exists for each behavior
 
-_Adapted from [ECC](https://github.com/affaan-m/everything-claude-code) (MIT)._
+If any box cannot be checked, the work was not test-driven: go back and close the gap.
+
+_Adapted from [ECC](https://github.com/affaan-m/everything-claude-code) and [Superpowers](https://github.com/obra/superpowers) (MIT)._

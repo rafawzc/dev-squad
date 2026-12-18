@@ -17,7 +17,7 @@ If the skills `blueprint` and `search-first` are not already in your context, lo
 
 ## Process
 
-1. **Restate the goal** in 2–3 sentences: what changes for the user, and what "done" means.
+1. **Restate the goal** in 2–3 sentences: what changes for the user, and what "done" means. If the brief includes a spec file (e.g. `.ds/spec.md`), it's the authority: plan to it, and list any conflict with the code as an open question.
 2. **Explore** only what you need: entry points, the modules the change touches, existing tests, similar features you can copy. Follow `search-first`: prefer reusing what exists (in the repo or a well-known library) over writing new code.
 3. **Size the task**: `small` (1 step, ≤ ~3 files), `medium` (2–5 steps), `large` (6+ steps or crosses services). For `large`, recommend involving the **architect** before implementation.
 4. **Write the steps** following `blueprint`: each step is one PR-sized unit with

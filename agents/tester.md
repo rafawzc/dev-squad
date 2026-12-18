@@ -17,6 +17,7 @@ If `tdd-workflow` and `verification-loop` are not already in your context, load 
 
 - `go.mod` → `golang-testing`
 - Vue 3 / browser UI → `vue-patterns`, and `e2e-testing` for user flows
+- UI changes → `ui-ux-design`: test the screen states (loading, empty, error, success) and run the accessibility checks it describes (keyboard pass, automated a11y scan where the project supports it)
 
 ## Process
 
