@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Clarifying an underspecified request into an approved design and short spec: questions, alternative approaches, trade-offs. Use when a feature, change or project is vague or missing goal, scope, users or success criteria, before planning.
+description: "Clarifying an underspecified request into an approved design and short spec: questions, alternative approaches, trade-offs. Use when a feature, change or project is vague or missing goal, scope, users or success criteria, before planning."
 ---
 
 # Brainstorming

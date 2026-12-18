@@ -194,6 +194,8 @@ Keep what works: edit the smallest section that fixes the observed failure, and 
 - [ ] A baseline run showed the failure this skill fixes (or this edit fixes)
 - [ ] `name` equals the folder name; frontmatter has only `name`, `description` (and `argument-hint` if user-invoked)
 - [ ] Description: scope + "Use when" triggers, third person, 300 chars or less, no step sequence
+- [ ] Frontmatter parses: wrap `description` in double quotes if it contains `: ` or `#` (an unquoted colon breaks the YAML and the skill silently disappears; `claude plugin validate` does not catch it)
+- [ ] Load check: `claude -p "ok" --debug-file dbg.log`, then `grep -i "failed to parse" dbg.log` shows nothing for this skill
 - [ ] SKILL.md 260 lines or less; depth in `references/`, each linked once with "read when"
 - [ ] Imperative, concrete, one good example, consistent terms, no dated statements
 - [ ] Cross-references by skill name; no duplicated content from another skill

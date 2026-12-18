@@ -1,6 +1,6 @@
 ---
 name: receiving-code-review
-description: Acting on review findings with technical rigor: verifying, clarifying, pushing back with evidence, severity handling, and requesting a good review. Use when the implementer or debugger receives reviewer, security or user feedback to address.
+description: "Acting on review findings with technical rigor: verifying, clarifying, pushing back with evidence, severity handling, and requesting a good review. Use when the implementer or debugger receives reviewer, security or user feedback to address."
 ---
 
 # Receiving Code Review
