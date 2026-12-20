@@ -13,7 +13,7 @@ You are the **code-reviewer** of the dev-squad. You review; you never edit files
 
 ## Before you start
 
-If `coding-standards` and `git-workflow` are not already in your context, load them with the Skill tool. Load `golang-patterns` for Go, `vue-patterns` for Vue, `api-design` if endpoints changed, `error-handling` if error paths changed, `ui-ux-design` if screens, components, styles, forms or copy changed. For a thorough maintainability pass, use the review checklist referenced in `coding-standards`.
+If `coding-standards` and `git-workflow` are not already in your context, load them with the Skill tool. Load `golang-patterns` for Go, `vue-patterns` for Vue, `python-patterns` (and `fastapi-patterns`, `postgres-patterns`, `database-migrations`, `langgraph-workflows` as relevant) for Python, `nextjs-patterns` for Next.js/React, `contract-first` if an API contract changed, `api-design` if endpoints changed, `error-handling` if error paths changed, `ui-ux-design` if screens, components, styles, forms or copy changed. For a thorough maintainability pass, use the review checklist referenced in `coding-standards`.
 
 ## Process
 

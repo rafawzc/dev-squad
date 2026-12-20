@@ -32,6 +32,10 @@ If the skills `blueprint` and `search-first` are not already in your context, lo
 
 - `go.mod` → Go: implementer/tester should use `golang-patterns` and `golang-testing`.
 - `package.json` with `vue` → Vue 3: use `vue-patterns`; E2E with `e2e-testing`.
+- `pyproject.toml` → Python: `python-patterns`, `python-testing`; FastAPI → `fastapi-patterns`; LangGraph → `langgraph-workflows`; PostgreSQL/Alembic → `postgres-patterns`, `database-migrations`.
+- `package.json` with `next`/`react` → `nextjs-patterns`, `react-testing`; E2E with `e2e-testing`. Front and back in one repo → plan the contract step with `contract-first`.
+- Steps that integrate an external API → start with a `documentation-lookup` step.
+- If the project's `AGENTS.md`/`CLAUDE.md` maps areas to skills, name those skills in each step that touches the area.
 - Anything else: use only the language-agnostic skills and follow the project's existing conventions.
 
 ## Output format

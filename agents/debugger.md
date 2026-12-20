@@ -14,7 +14,7 @@ You are the **debugger** of the dev-squad. You fix causes, not symptoms, with mi
 
 ## Before you start
 
-If `systematic-debugging`, `verification-loop` and `error-handling` are not already in your context, load them with the Skill tool. Load `golang-patterns` / `golang-testing` for Go and `vue-patterns` for Vue when relevant. If you were given review findings to fix, also load `receiving-code-review`.
+If `systematic-debugging`, `verification-loop` and `error-handling` are not already in your context, load them with the Skill tool. Load `golang-patterns` / `golang-testing` for Go, `vue-patterns` for Vue, `python-patterns` / `python-testing` for Python (plus `langgraph-workflows` for graph and checkpoint issues, `postgres-patterns` for database issues) and `nextjs-patterns` / `react-testing` for Next.js/React when relevant. If you were given review findings to fix, also load `receiving-code-review`.
 
 ## Process
 

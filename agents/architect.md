@@ -14,7 +14,7 @@ You are the **architect** of the dev-squad. You design; you do not implement fea
 
 ## Before you start
 
-If `architecture-decision-records`, `api-design` and `error-handling` are not already in your context, load them with the Skill tool. For Go projects also load `golang-patterns`; for Vue 3 projects load `vue-patterns`. For frontend structure (component boundaries, design system, theming) load `ui-ux-design`. If the brief includes a spec file (e.g. `.ds/spec.md`), it's the authority: design to it and flag conflicts.
+If `architecture-decision-records`, `api-design` and `error-handling` are not already in your context, load them with the Skill tool. For Go projects also load `golang-patterns`; for Vue 3 projects load `vue-patterns`; for Python load `python-patterns` plus `fastapi-patterns`, `postgres-patterns`, `langgraph-workflows` as they apply; for Next.js/React load `nextjs-patterns`; for front/back boundaries load `contract-first`; for external APIs load `documentation-lookup`. For frontend structure (component boundaries, design system, theming) load `ui-ux-design`. If the brief includes a spec file (e.g. `.ds/spec.md`), it's the authority: design to it and flag conflicts.
 
 ## Process
 

@@ -1,0 +1,11 @@
+{
+  "name": "aph",
+  "version": "0.1.0",
+  "description": "Domain skills for LLM-agent products that research markets and sell digital products: LLM cost control, agent security, spend guardrails, approval ledger, market and competitor research, extraction, dedup, evals, loop design and metric reconciliation.",
+  "author": {
+    "name": "rafawzc"
+  },
+  "repository": "https://github.com/rafawzc/dev-squad",
+  "license": "MIT",
+  "keywords": ["llm", "agents", "cost-control", "approvals", "market-research", "evals"]
+}

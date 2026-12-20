@@ -2,7 +2,7 @@
 
 Uma equipe de desenvolvimento inteira dentro do Claude Code: 8 subagentes especializados, cada um com as skills certas pré-carregadas, coordenados por uma única skill (`/ds:equipe`).
 
-Funciona em qualquer linguagem. Tem skills extras para **Go** e **Vue 3**, carregadas só quando o projeto usa essas stacks.
+Funciona em qualquer linguagem. Tem skills extras para **Go**, **Vue 3**, **Python** (FastAPI, PostgreSQL, Alembic, LangGraph) e **Next.js/React**, carregadas só quando o projeto usa essas stacks.
 
 ## A equipe
 
@@ -17,7 +17,7 @@ Funciona em qualquer linguagem. Tem skills extras para **Go** e **Vue 3**, carre
 | `security-reviewer` | revisa vulnerabilidades (não edita) | security-review | sonnet |
 | `doc-writer` | atualiza README, docs e changelog | codebase-onboarding, architecture-decision-records | haiku |
 
-Quando detectam `go.mod`, os agentes carregam `golang-patterns` e `golang-testing`. Quando detectam Vue no `package.json`, carregam `vue-patterns` (e `e2e-testing` para fluxos de tela). Quando a mudança mexe em tela, componente, formulário, estilo ou texto, carregam `ui-ux-design`. Quando recebem apontamentos de revisão para corrigir, carregam `receiving-code-review`.
+Quando detectam `go.mod`, os agentes carregam `golang-patterns` e `golang-testing`. Quando detectam Vue no `package.json`, carregam `vue-patterns` (e `e2e-testing` para fluxos de tela). Quando detectam `pyproject.toml`, carregam `python-patterns` e `python-testing`, mais `fastapi-patterns`, `postgres-patterns`, `database-migrations` e `langgraph-workflows` conforme o que a mudança toca. Quando detectam Next/React no `package.json`, carregam `nextjs-patterns` e `react-testing`. Mudanças em contrato entre front e back usam `contract-first`; Docker usa `docker-patterns`; integrações externas começam por `documentation-lookup`. Se o `AGENTS.md`/`CLAUDE.md` do projeto mapear áreas para outras skills (por exemplo, as do plugin `aph`), os agentes carregam essas também. Quando a mudança mexe em tela, componente, formulário, estilo ou texto, carregam `ui-ux-design`. Quando recebem apontamentos de revisão para corrigir, carregam `receiving-code-review`.
 
 ## Como funciona
 
@@ -54,6 +54,28 @@ Ou pelo terminal:
 claude plugin marketplace add rafawzc/dev-squad
 claude plugin install ds@dev-squad
 ```
+
+### Plugin `aph` (skills de domínio, opcional)
+
+O mesmo marketplace tem um segundo plugin, `aph`, com skills para produtos feitos de agentes LLM que pesquisam mercado e vendem produtos digitais. Ele fica separado para não disparar em projetos que não precisam dele: instale só no projeto (escopo `project`).
+
+```
+/plugin install aph@dev-squad
+```
+
+| Skill | Para quê |
+| --- | --- |
+| `llm-cost-control` | Gateway de LLM (OpenRouter): tiers de modelo, registro de uso, tetos de custo antes da chamada, retries restritos |
+| `agent-security-hardening` | Conteúdo externo como dado, prompt injection, validação da saída do modelo antes de agir |
+| `spend-guardrails` | Orçamentos aprovados por humano, limites em código, dry-run, circuit breaker para anúncios e gastos externos |
+| `approval-ledger` | Aprovações humanas vinculadas a versão e hash, transições com guarda, despacho único, auditoria |
+| `market-research` | Padrões de evidência: fonte e data, observação × inferência × hipótese, evidência contrária |
+| `competitor-analysis` | Camadas de concorrentes, rubricas 1–5 ancoradas em evidência, lacunas, cards de perfil |
+| `structured-extraction` | Parser/regex primeiro, LLM só para o resíduo, saída validada |
+| `content-dedup` | Hash de conteúdo para ingestão idempotente e cache de análises |
+| `llm-evals` | Evals offline com pytest, graders de código e de modelo, gate de regressão |
+| `agent-loop-design` | Loops limitados (criar → auditar → revisar) com saída decidível e humano no fim |
+| `metric-reconciliation` | Explicar a diferença entre métricas de fontes diferentes antes de agir |
 
 ## Uso
 
@@ -119,7 +141,8 @@ claude --agent ds:tester
 | Revisão | `receiving-code-review`, `security-review` |
 | Interface | `ui-ux-design` (UX, estados de tela, design system, acessibilidade WCAG 2.2 AA) |
 | Git | `git-workflow` (worktrees e finalização de branch) |
-| Por stack | `golang-patterns`, `golang-testing`, `vue-patterns` |
+| Por stack | `golang-patterns`, `golang-testing`, `vue-patterns`, `python-patterns`, `python-testing`, `fastapi-patterns`, `postgres-patterns`, `database-migrations`, `langgraph-workflows`, `nextjs-patterns`, `react-testing`, `docker-patterns` |
+| Integração | `contract-first` (OpenAPI → tipos TypeScript), `documentation-lookup` (docs atuais via Context7 ou páginas oficiais) |
 | Onboarding | `codebase-onboarding` |
 | Orquestração | `equipe` (time completo), `solo` (modo econômico) |
 | Meta | `writing-skills` (criar e melhorar skills) |
