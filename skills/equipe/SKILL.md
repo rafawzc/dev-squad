@@ -24,8 +24,9 @@ If the task is empty, use the user's latest message (and any files it references
 | `code-reviewer` | spec compliance + quality review | no |
 | `security-reviewer` | vulnerability review | no |
 | `doc-writer` | README, docs, changelog | docs only |
+| `researcher` | code, docs and web lookups, short summaries (Haiku) | no |
 
-These agents ship in the `ds` plugin, so their subagent types are namespaced: `ds:planner`, `ds:architect`, `ds:implementer`, `ds:tester`, `ds:debugger`, `ds:code-reviewer`, `ds:security-reviewer`, `ds:doc-writer`. Use those names with the Agent tool. Subagents never start other subagents; every review seat comes from you.
+These agents ship in the `ds` plugin, so their subagent types are namespaced: `ds:planner`, `ds:architect`, `ds:implementer`, `ds:tester`, `ds:debugger`, `ds:code-reviewer`, `ds:security-reviewer`, `ds:doc-writer`, `ds:researcher`. Use those names with the Agent tool. Subagents never start other subagents; every review seat comes from you.
 
 Subagents don't see this conversation. Every brief must include: one line on where the step fits, the goal, the step and its acceptance criteria, the relevant files, the detected stack, any decisions from earlier steps it can't know, and what to return.
 
@@ -39,6 +40,14 @@ Every Agent call starts a fresh context (~20k tokens of setup), and everything a
 - **Don't re-read what an agent already verified** unless reports conflict or something looks wrong. Don't ask reviewers to re-run tests the implementer already ran on the same code.
 - **Don't start an agent that has nothing to do** (see triage and the skip rules). Skipping an idle stage costs nothing in quality; skipping a stage that has work does — when in doubt, run it.
 
+## Models and effort (token economy)
+
+Agents ship with the cheapest model that does the job: `researcher` and `doc-writer` on Haiku, everyone else on Sonnet with `effort: medium`. Opus is never automatic.
+
+- **Exploration goes to `researcher`.** Any lookup that needs more than a few Grep/Read calls, any web search and any long doc goes to `ds:researcher` with a precise question; it returns a short summary with paths and sources. Don't read large files in this conversation.
+- **Planning model is a per-task call.** `planner` and `architect` run on Sonnet by default. Pass `model: "opus"` to them only when the task is `large`, spans several subsystems, introduces new architecture, or makes a decision that is expensive to undo, or when the project's `AGENTS.md`/`CLAUDE.md` says so. Log `Model: opus for <agent> — <why>` in the ledger.
+- **No other Opus escalation.** If two fix rounds fail, stop and report; the user decides whether to retry on a bigger model.
+
 ## Run workspace and ledger
 
 At the start of a run (any path), create `.ds/` at the repo root and make sure git ignores it without touching tracked files: add a line `.ds/` to `.git/info/exclude` if it isn't there.
@@ -51,7 +60,7 @@ At the start of a run (any path), create `.ds/` at the repo root and make sure g
 ## Pipeline
 
 ### 0. Triage
-Take a quick look yourself (a few Glob/Grep/Read calls, not a deep exploration) and pick a path:
+Take a quick look yourself (a few Glob/Grep/Read calls; anything deeper goes to `researcher`) and pick a path:
 
 - **Fast path** — only when the task is clearly small: one well-defined change, about 3 files or fewer, no design decision, no schema/API contract change, no new dependency. Write a 3–5 line plan yourself (goal, files, acceptance criteria) into the ledger and go straight to **3. Implement**. Skip stages 1–2.
 - **Full path** — everything else, **and any case where you're unsure**. Start at **1. Plan**.
@@ -92,14 +101,13 @@ Handle the implementer's status:
 Delegate to `tester` with the acceptance criteria of the steps just implemented. Run it once after all implementation steps of a group, not after every step.
 
 - **Skip only when all of these hold:** fast path, the implementer's report shows it wrote tests covering every acceptance criterion and ran the suite green, and there is no user-facing flow (UI/E2E) involved. Log that you skipped it and why. Otherwise, run it.
-- On FAIL, delegate to `debugger` with the failing command and the relevant output excerpt (not the whole log), then re-run `tester`. Maximum 2 fix rounds. If round 1 didn't fix it, run round 2 on a more capable model (Agent tool `model: "opus"`). After round 2, stop and report to the user.
+- On FAIL, delegate to `debugger` with the failing command and the relevant output excerpt (not the whole log), then re-run `tester`. Maximum 2 fix rounds. If round 1 didn't fix it, give round 2 a `researcher` summary of the failing area first. After round 2, stop and report to the user.
 
 ### 5. Review
 Write the diff to a file (`git diff BASE > .ds/review-N.diff`, plus `git diff --stat BASE` at the top). Then:
 
 - `code-reviewer` runs on every code change. Brief it with the diff file, the acceptance criteria/plan (or `.ds/spec.md`), and the implementer's report path. It returns **two verdicts**: spec compliance (does it do exactly what was asked — nothing missing, nothing extra) and quality.
 - Run `security-reviewer` **in parallel** with it (one message, two Agent calls) whenever the diff touches any security surface: auth/sessions/permissions, user or external input, HTTP endpoints, database queries, files/uploads, shell/exec, secrets/config, crypto, dependencies, or infra/CI. Skip it only when the diff clearly touches none of these, and say so. **When unsure, run it.**
-- For `large` tasks, run the final `code-reviewer` on a more capable model (`model: "opus"`): it's the one review that sees the whole change.
 
 Fix loop:
 - Send blocker/major and critical/high findings back to `implementer` (or `debugger` for bugs) as a fix brief that points to `.ds/review-N.md` and tells it to apply `receiving-code-review` (verify each finding, push back with evidence when it's wrong, fix one at a time, re-test).

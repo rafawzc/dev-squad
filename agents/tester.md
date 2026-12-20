@@ -3,6 +3,7 @@ name: tester
 description: Writes and runs unit, integration and E2E tests, checks coverage of the acceptance criteria and reports gaps. Use after implementation, or to add tests to existing code.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
+effort: medium
 color: yellow
 skills:
   - tdd-workflow

@@ -3,6 +3,7 @@ name: debugger
 description: Finds the root cause of failing tests, build errors, crashes or wrong behavior and applies the smallest fix. Use when something is broken and the cause isn't obvious.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
+effort: medium
 color: red
 skills:
   - systematic-debugging

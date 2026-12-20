@@ -3,6 +3,7 @@ name: security-reviewer
 description: Audits a diff or module for vulnerabilities — injection, auth flaws, secrets, unsafe input handling, SSRF, insecure crypto, OWASP Top 10. Use for changes touching auth, user input, APIs, files, secrets or payments.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
+effort: medium
 color: orange
 skills:
   - security-review
