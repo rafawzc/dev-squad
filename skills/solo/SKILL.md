@@ -27,7 +27,7 @@ If the task belongs in `equipe`, say so in one line and ask; otherwise proceed.
 
 ## Setup
 
-1. **Load your skills** with the Skill tool: `tdd-workflow`, `coding-standards`, `verification-loop`. Then by stack: `golang-patterns` + `golang-testing` (Go), `vue-patterns` (Vue 3), `api-design` (HTTP endpoints), `security-review` (auth, input, secrets), `ui-ux-design` (screens, components, styles, copy). Load `systematic-debugging` the moment something fails unexpectedly.
+1. **Load your skills** with the Skill tool: `tdd-workflow`, `coding-standards`, `verification-loop`. Then by stack: `golang-patterns` + `golang-testing` (Go), `vue-patterns` (Vue 3), `python-patterns` + `python-testing` (Python; plus `fastapi-patterns`, `postgres-patterns`, `database-migrations`, `langgraph-workflows` as they apply), `nextjs-patterns` + `react-testing` (Next.js/React), `contract-first` (front/back API changes), `docker-patterns` (compose/Dockerfiles), `documentation-lookup` (external APIs), plus any skills the project's `AGENTS.md`/`CLAUDE.md` maps to the area you're touching, `api-design` (HTTP endpoints), `security-review` (auth, input, secrets), `ui-ux-design` (screens, components, styles, copy). Load `systematic-debugging` the moment something fails unexpectedly.
 2. **Branch guard:** if the repo is on its default branch (`main`/`master`) and the user said nothing about branches, propose a branch name and ask once before the first edit. Never commit unless the user asks.
 3. **Workspace and ledger** (same format as `equipe`, so either mode can resume the other's run):
    - Create `.ds/` at the repo root and add `.ds/` to `.git/info/exclude` if missing (never edit tracked files for this).

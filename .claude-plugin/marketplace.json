@@ -10,10 +10,18 @@
     {
       "name": "ds",
       "source": "./",
-      "description": "Subagent dev team (planner, architect, implementer, tester, debugger, code-reviewer, security-reviewer, doc-writer) plus the /ds:equipe orchestration skill.",
-      "version": "0.5.1",
+      "description": "Subagent dev team (planner, architect, implementer, tester, debugger, code-reviewer, security-reviewer, doc-writer) plus the /ds:equipe orchestration skill. Stack skills for Go, Vue, Python/FastAPI/PostgreSQL/LangGraph and Next.js.",
+      "version": "0.6.0",
       "license": "MIT",
       "category": "workflow"
+    },
+    {
+      "name": "aph",
+      "source": "./plugins/aph",
+      "description": "Domain skills for LLM-agent products: LLM cost control, agent security, spend guardrails, approval ledger, market and competitor research, extraction, dedup, evals, loop design, metric reconciliation. Enable per project.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "development"
     }
   ]
 }

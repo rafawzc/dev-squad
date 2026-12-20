@@ -17,6 +17,9 @@ If `tdd-workflow` and `verification-loop` are not already in your context, load 
 
 - `go.mod` → `golang-testing`
 - Vue 3 / browser UI → `vue-patterns`, and `e2e-testing` for user flows
+- `pyproject.toml` → `python-testing` (plus `fastapi-patterns` for API tests, `postgres-patterns` for DB integration tests, `langgraph-workflows` for graph resume/interrupt tests)
+- React / Next.js → `react-testing`, and `e2e-testing` for user flows
+- The project's `AGENTS.md`/`CLAUDE.md` maps areas to skills (e.g. domain skills from another plugin) → load the ones that match the step
 - UI changes → `ui-ux-design`: test the screen states (loading, empty, error, success) and run the accessibility checks it describes (keyboard pass, automated a11y scan where the project supports it)
 
 ## Process

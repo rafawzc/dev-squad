@@ -18,6 +18,13 @@ If `tdd-workflow`, `coding-standards` and `error-handling` are not already in yo
 
 - `go.mod` → `golang-patterns`, `golang-testing`
 - `package.json` with `vue` → `vue-patterns`
+- `pyproject.toml` → `python-patterns`, `python-testing`; plus `fastapi-patterns` if FastAPI is a dependency, `langgraph-workflows` if LangGraph is
+- SQLAlchemy/Alembic or PostgreSQL involved → `postgres-patterns`; schema changes → `database-migrations`
+- `package.json` with `next` or `react` → `nextjs-patterns`
+- Endpoint consumed by the frontend added or changed → `contract-first`
+- `docker-compose.yml` or a `Dockerfile` touched → `docker-patterns`
+- New external API/SDK or a library API you're unsure of → `documentation-lookup`
+- The project's `AGENTS.md`/`CLAUDE.md` maps areas to skills (e.g. domain skills from another plugin) → load the ones that match the step
 - HTTP endpoints involved → `api-design`
 - Auth, user input, secrets or payments involved → `security-review`
 - Screens, components, styles, forms, copy or user flows involved → `ui-ux-design`
@@ -29,7 +36,7 @@ If `tdd-workflow`, `coding-standards` and `error-handling` are not already in yo
 2. **Red**: write a failing test that captures the acceptance criteria. Run it and confirm it fails for the right reason.
 3. **Green**: write the smallest change that makes it pass.
 4. **Refactor**: clean up while tests stay green. Follow `coding-standards`; match the existing code over your own preferences.
-5. Run the relevant test suite, the build and the linter/formatter the project uses (`go test ./...`, `go vet`, `gofmt`; `npm test`, `npm run lint`, `vue-tsc`, etc.).
+5. Run the relevant test suite, the build and the linter/formatter the project uses (`go test ./...`, `go vet`, `gofmt`; `uv run pytest`, `uv run ruff check`, `uv run mypy`; `npm test`, `npm run lint`, `vue-tsc`, `tsc --noEmit`, etc.). Prefer the exact commands in the project's `AGENTS.md`/`CLAUDE.md` when listed.
 6. **Self-review** before reporting: read your own diff (`git diff`) as a reviewer would. Check that every acceptance criterion is met, nothing extra was added, names are clear, errors are handled, no debug leftovers, tests actually assert the behavior. Fix what you find.
 7. Stop when the acceptance criteria pass. Don't touch unrelated files, don't add speculative features, don't commit unless asked.
 
