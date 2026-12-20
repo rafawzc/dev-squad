@@ -2,7 +2,8 @@
 name: architect
 description: Designs system structure, module boundaries, APIs and data flow, and records decisions as ADRs. Use for large or cross-cutting changes, new services, or when the plan has architectural risk.
 tools: Read, Grep, Glob, Skill, Write
-model: opus
+model: sonnet
+effort: medium
 color: purple
 skills:
   - architecture-decision-records

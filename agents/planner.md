@@ -2,7 +2,8 @@
 name: planner
 description: Breaks a feature, bug fix or refactor into small, ordered, PR-sized steps with owners from the squad. Use first for any non-trivial task, before code is written.
 tools: Read, Grep, Glob, Skill
-model: opus
+model: sonnet
+effort: medium
 color: blue
 skills:
   - blueprint

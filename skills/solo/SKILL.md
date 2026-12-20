@@ -33,7 +33,7 @@ If the task belongs in `equipe`, say so in one line and ask; otherwise proceed.
    - Create `.ds/` at the repo root and add `.ds/` to `.git/info/exclude` if missing (never edit tracked files for this).
    - `.ds/progress.md`, first line `# ds ledger — <task in one line> (solo)`. If a ledger for the same task exists, resume it: steps marked done are done — trust the ledger and `git status`/`git log` over your memory.
    - Record `BASE` = `git rev-parse HEAD`.
-4. **Plan:** write a short plan in the ledger following `blueprint` at the size the task needs — steps with files, acceptance criteria and the test command for each. Small task: 3–5 lines. For a medium task, show the plan to the user and wait for an OK; for a small one, continue unless they object.
+4. **Plan:** you plan on the session model (Sonnet is the default; switch to Opus only for large or architecture-heavy work, and say why in the ledger). Write a short plan in the ledger following `blueprint` at the size the task needs — steps with files, acceptance criteria and the test command for each. Small task: 3–5 lines. For a medium task, show the plan to the user and wait for an OK; for a small one, continue unless they object.
 
 ## The step loop
 
@@ -45,7 +45,7 @@ For each step, in order:
 4. **Compare every result with what you expected.** Code wrong → `systematic-debugging` (find the cause; never patch the symptom). Plan wrong → rule on the smallest change that satisfies the goal and log `Ruling: <decision> — <why> — <cost if wrong>`.
 5. **Close the step:** run the step's test command plus the related suite; only when green, append to the ledger in the same tool call as other work: `Step N: done — files: … — tests: <command> → PASS`.
 
-Keep the context light: redirect long test/build output to a file in `.ds/` and read its tail; don't re-read files you just wrote; bookkeeping rides along with real work, never as a call of its own.
+Keep the context light: send any exploration that needs more than a few Grep/Read calls, web searches and long docs to `ds:researcher` (Haiku) with a precise question; redirect long test/build output to a file in `.ds/` and read its tail; don't re-read files you just wrote; bookkeeping rides along with real work, never as a call of its own.
 
 ## Final verification
 
@@ -54,7 +54,7 @@ Run `verification-loop` on the whole change: build, types, lint, full test suite
 ## Final review (the one fresh context — never skip it)
 
 1. Write the change to a file: `git diff --stat BASE > .ds/review.diff && git diff BASE >> .ds/review.diff`.
-2. Start `ds:code-reviewer` with: the diff file path, the plan in `.ds/progress.md`, and the instruction to return two verdicts (spec compliance + quality) and write the full review to `.ds/review.md`. If the change is large or subtle (concurrency, data migration, money), use `model: "opus"`.
+2. Start `ds:code-reviewer` with: the diff file path, the plan in `.ds/progress.md`, and the instruction to return two verdicts (spec compliance + quality) and write the full review to `.ds/review.md`.
 3. In the same message, start `ds:security-reviewer` on the same diff file **whenever** the change touches a security surface: auth/sessions/permissions, user or external input, HTTP endpoints, database queries, files/uploads, shell/exec, secrets/config, crypto, dependencies, infra/CI. When unsure, run it.
 4. **Sort the findings yourself** (apply `receiving-code-review`): verify each against the code and re-grade by real effect.
    - blocker/major, critical/high → one fix pass, by you: for each, a test that reproduces it (watch it fail), the fix, then the full suite green. Log `Final: fixed <finding> — <test> RED→GREEN`.

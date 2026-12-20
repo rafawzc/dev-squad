@@ -3,6 +3,7 @@ name: code-reviewer
 description: Reviews a diff for correctness, readability, maintainability and test quality, and reports prioritized findings. Use after every implementation step and before commit or PR.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
+effort: medium
 color: cyan
 skills:
   - coding-standards

@@ -1,0 +1,17 @@
+{
+  "description": "dev-squad token economy: compacts the output of noisy Bash commands (tests, linters, installs, builds). Opt out with DS_RAW=1 per command or DS_COMPACT=0.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/compact_output.py\" hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

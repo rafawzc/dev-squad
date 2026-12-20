@@ -3,6 +3,7 @@ name: implementer
 description: Writes production code for one plan step using test-first development and the project's conventions. Use to implement a feature step, bug fix or refactor after planning.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
+effort: medium
 color: green
 skills:
   - tdd-workflow
