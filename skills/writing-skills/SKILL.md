@@ -43,7 +43,7 @@ skills/<name>/
 | `description` | what it covers and when to use it; third person; aim for 300 chars or less (hard limit 1024) |
 | `argument-hint` | only for skills the user invokes with arguments, e.g. `"<task description>"` (see `equipe`) |
 
-Skills are namespaced by the plugin: the folder `skills/api-design` is invoked as `ds:api-design`. Inside a user-invoked skill, the user's arguments are available through the placeholder written as a dollar sign followed by `ARGUMENTS`.
+Skills are namespaced by the plugin: the folder `skills/api-design` is invoked as `ds:api-design`. Always write the `ds:` prefix in an agent's `skills:` list and body: a bare name can resolve to a user skill with the same name. Inside a user-invoked skill, the user's arguments are available through the placeholder written as a dollar sign followed by `ARGUMENTS`.
 
 **How a skill reaches an agent** - each path has a different cost:
 
