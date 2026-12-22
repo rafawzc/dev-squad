@@ -42,10 +42,10 @@ Every Agent call starts a fresh context (~20k tokens of setup), and everything a
 
 ## Models and effort (token economy)
 
-Agents ship with the cheapest model that does the job: `researcher` and `doc-writer` on Haiku, everyone else on Sonnet with `effort: medium`. Opus is never automatic.
+Agents ship with the cheapest model that does the job: `researcher` and `doc-writer` on Haiku, `architect` on Opus and everyone else on Sonnet, both with `effort: medium`. Outside `architect`, Opus is never automatic.
 
 - **Exploration goes to `researcher`.** Any lookup that needs more than a few Grep/Read calls, any web search and any long doc goes to `ds:researcher` with a precise question; it returns a short summary with paths and sources. Don't read large files in this conversation.
-- **Planning model is a per-task call.** `planner` and `architect` run on Sonnet by default. Pass `model: "opus"` to them only when the task is `large`, spans several subsystems, introduces new architecture, or makes a decision that is expensive to undo, or when the project's `AGENTS.md`/`CLAUDE.md` says so. Log `Model: opus for <agent> — <why>` in the ledger.
+- **Planning model is a per-task call.** `planner` runs on Sonnet by default. Pass `model: "opus"` to it only when the task is `large`, spans several subsystems, introduces new architecture, or makes a decision that is expensive to undo, or when the project's `AGENTS.md`/`CLAUDE.md` says so. Log `Model: opus for <agent> — <why>` in the ledger.
 - **No other Opus escalation.** If two fix rounds fail, stop and report; the user decides whether to retry on a bigger model.
 
 ## Run workspace and ledger
