@@ -9,7 +9,7 @@ Funciona em qualquer linguagem. Tem skills extras para **Go**, **Vue 3**, **Pyth
 | Agente | Papel | Skills pré-carregadas | Modelo |
 | --- | --- | --- | --- |
 | `planner` | quebra a tarefa em passos do tamanho de um PR | blueprint, search-first | sonnet (opus quando a tarefa pede) |
-| `architect` | design, contratos e ADRs | architecture-decision-records, api-design, error-handling | sonnet (opus quando a tarefa pede) |
+| `architect` | design, contratos e ADRs | architecture-decision-records, api-design, error-handling | opus |
 | `implementer` | implementa um passo com TDD | tdd-workflow, coding-standards, error-handling | sonnet |
 | `tester` | escreve e roda testes, cobertura e verificação | tdd-workflow, verification-loop | sonnet |
 | `debugger` | encontra a causa raiz e corrige | systematic-debugging, verification-loop, error-handling | sonnet |
@@ -42,7 +42,8 @@ Você também pode chamar qualquer agente sozinho, por exemplo: *"use o security
 
 ## Economia de tokens
 
-- **Modelos:** `researcher` e `doc-writer` usam Haiku; os demais usam Sonnet com `effort: medium`. O Opus nunca entra sozinho: o `planner` e o `architect` só rodam nele quando a tarefa é grande, envolve vários subsistemas, cria arquitetura nova ou toma uma decisão cara de desfazer (ou quando o `AGENTS.md` do projeto manda). O motivo fica no diário.
+- **Modelos:** `researcher` e `doc-writer` usam Haiku; o `architect` usa Opus e os demais usam Sonnet, ambos com `effort: medium`. O `architect` só é chamado em mudanças grandes ou arriscadas, então o custo extra é pequeno. Fora ele, o Opus nunca entra sozinho: o `planner` só roda nele quando a tarefa é grande, envolve vários subsistemas, cria arquitetura nova ou toma uma decisão cara de desfazer (ou quando o `AGENTS.md` do projeto manda). O motivo fica no diário.
+- **Versão dos modelos:** os agentes usam os apelidos `haiku`, `sonnet` e `opus`, que apontam para o modelo mais novo de cada família conhecido pelo Claude Code instalado (na 2.1.355: Haiku 5.5, Sonnet 5.6 e Opus 5.6). Para receber modelos novos, rode `claude update`; o plugin não precisa mudar.
 - **Pesquisa barata:** buscas no código, docs longas e pesquisas na web vão para o `researcher`, que devolve só o resumo.
 - **Saída compacta:** o plugin traz um hook (`hooks/compact_output.py`) que, antes de rodar comandos ruidosos (testes, linters, instalações, builds), passa a saída por um filtro: tira cores e barras de progresso, junta linhas repetidas e, se passar de 120 linhas, mantém o começo, o fim e todas as linhas com cara de erro do meio. A saída completa fica em `~/.cache/ds-output/`. O código de saída do comando é preservado. Comandos compostos (`|`, `&&`, `;`) não são alterados.
   - Para ver a saída inteira de um comando: `DS_RAW=1 <comando>`. Para desligar o filtro: `DS_COMPACT=0`.

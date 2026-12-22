@@ -42,10 +42,10 @@ Every Agent call starts a fresh context (~20k tokens of setup), and everything a
 
 ## Models and effort (token economy)
 
-Agents ship with the cheapest model that does the job: `researcher` and `doc-writer` on Haiku, everyone else on Sonnet with `effort: medium`. Opus is never automatic.
+Agents ship with the cheapest model that does the job: `researcher` and `doc-writer` on Haiku, `architect` on Opus and everyone else on Sonnet, both with `effort: medium`. Outside `architect`, Opus is never automatic.
 
 - **Exploration goes to `researcher`.** Any lookup that needs more than a few Grep/Read calls, any web search and any long doc goes to `ds:researcher` with a precise question; it returns a short summary with paths and sources. Don't read large files in this conversation.
-- **Planning model is a per-task call.** `planner` and `architect` run on Sonnet by default. Pass `model: "opus"` to them only when the task is `large`, spans several subsystems, introduces new architecture, or makes a decision that is expensive to undo, or when the project's `AGENTS.md`/`CLAUDE.md` says so. Log `Model: opus for <agent> — <why>` in the ledger.
+- **Planning model is a per-task call.** `planner` runs on Sonnet by default. Pass `model: "opus"` to it only when the task is `large`, spans several subsystems, introduces new architecture, or makes a decision that is expensive to undo, or when the project's `AGENTS.md`/`CLAUDE.md` says so. Log `Model: opus for <agent> — <why>` in the ledger.
 - **No other Opus escalation.** If two fix rounds fail, stop and report; the user decides whether to retry on a bigger model.
 
 ## Run workspace and ledger
@@ -70,7 +70,7 @@ Tell the user which path you chose and why, in one line. If the user asks for th
 **Branch guard:** if the repo is on its default branch (`main`/`master`) with no instruction from the user about branches, propose a feature branch name and ask before the first implementation step (fold the question into the plan gate on the full path). Never discard, reset or force anything without the user's explicit yes.
 
 ### 0b. Clarify (only when the request is vague)
-If the goal, scope or "done" isn't clear enough to plan, run the `brainstorming` skill yourself — you're the one who can talk to the user: one question at a time, then 2–3 approaches with trade-offs and your recommendation, then a short spec. Save the approved spec to `.ds/spec.md` and hand its path to the planner. Skip this stage when the request is already specific.
+If the goal, scope or "done" isn't clear enough to plan, run the `ds:brainstorming` skill yourself — you're the one who can talk to the user: one question at a time, then 2–3 approaches with trade-offs and your recommendation, then a short spec. Save the approved spec to `.ds/spec.md` and hand its path to the planner. Skip this stage when the request is already specific.
 
 ### 1. Plan
 Delegate to `planner` with the task (and `.ds/spec.md` if it exists). Copy the plan into the ledger. Show the user the plan (goal, size, steps, risks, open questions).
@@ -86,7 +86,7 @@ For each step in dependency order, delegate to `implementer` with that step only
 
 - Steps in the same parallel group that touch **different files** may run as parallel Agent calls in one message. Never run two writers on the same files.
 - Tiny consecutive steps that touch the same files may go to one `implementer` brief instead of one agent each.
-- If the step touches UI (components, styles, forms, copy, user flows), say so in the brief so the implementer applies `ui-ux-design`.
+- If the step touches UI (components, styles, forms, copy, user flows), say so in the brief so the implementer applies `ds:ui-ux-design`.
 
 Handle the implementer's status:
 
@@ -110,13 +110,13 @@ Write the diff to a file (`git diff BASE > .ds/review-N.diff`, plus `git diff --
 - Run `security-reviewer` **in parallel** with it (one message, two Agent calls) whenever the diff touches any security surface: auth/sessions/permissions, user or external input, HTTP endpoints, database queries, files/uploads, shell/exec, secrets/config, crypto, dependencies, or infra/CI. Skip it only when the diff clearly touches none of these, and say so. **When unsure, run it.**
 
 Fix loop:
-- Send blocker/major and critical/high findings back to `implementer` (or `debugger` for bugs) as a fix brief that points to `.ds/review-N.md` and tells it to apply `receiving-code-review` (verify each finding, push back with evidence when it's wrong, fix one at a time, re-test).
+- Send blocker/major and critical/high findings back to `implementer` (or `debugger` for bugs) as a fix brief that points to `.ds/review-N.md` and tells it to apply `ds:receiving-code-review` (verify each finding, push back with evidence when it's wrong, fix one at a time, re-test).
 - Then repeat this stage once — only with the reviewer(s) that raised those findings, scoped to the fix diff and the original findings.
 - If the implementer pushes back on a finding with evidence, rule on it yourself (check the code) and log the ruling.
 - Minor findings: list them for the user, don't loop on them.
 
 ### 6. Verify
-Make sure the final state passes the project's build, lint and tests, following `verification-loop`: no "done" without fresh evidence. Use the `tester` verdict from the last round, or run the checks yourself if code changed since.
+Make sure the final state passes the project's build, lint and tests, following `ds:verification-loop`: no "done" without fresh evidence. Use the `tester` verdict from the last round, or run the checks yourself if code changed since.
 
 ### 7. Document
 Delegate to `doc-writer` with the summary of what changed. Skip for internal changes with no user-facing or developer-facing impact (no new behavior, config, command, endpoint or setup step), and say so. For a one-line doc touch (e.g. a single README line), you may make it yourself instead of starting an agent.
@@ -133,7 +133,7 @@ Stop and ask the user only for:
 
 ## Rules
 
-- Never commit, push or open a PR unless the user asks; when asked, follow `git-workflow` (including how to finish a branch).
+- Never commit, push or open a PR unless the user asks; when asked, follow `ds:git-workflow` (including how to finish a branch).
 - Keep a short running status for the user after each stage (one or two lines), not full agent reports.
 - If an agent's output contradicts the code or another agent, check the code yourself before deciding.
 - Leave `.ds/` in place at the end (it's git-ignored); mention it in the final report so the user can inspect or delete it.
